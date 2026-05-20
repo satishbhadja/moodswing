@@ -1,0 +1,402 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+.main {
+  display: block;
+  text-align: center;
+  font-size: 42px;
+  font-weight: 800;
+  color: #222;
+  margin-bottom: 40px;
+}
+
+.mood-wrapper {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.mood-card {
+  background: white;
+  border-radius: 28px;
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.35s ease;
+  border: 2px solid transparent;
+  box-shadow: 0 8px 25px
+    rgba(0,0,0,0.06);
+}
+
+.mood-card:hover {
+  transform: translateY(-8px);
+}
+
+.mood-card.selected {
+  border-color: #8aa0f8;
+  background: #edf2ff;
+}
+
+.mood-image {
+  width: 95px;
+  height: 95px;
+  margin-bottom: 18px;
+}
+
+.mood-card p {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.submit-btn {
+  display: block;
+  margin: 0 auto 55px;
+  padding: 16px 42px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #778eeb,
+    #3f5ac8
+  );
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px 28px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #444;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+.modal-mood-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.modal-mood-preview p {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #444;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.modal-input:focus {
+  border-color: #8aa0f8;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.modal-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-btn--secondary {
+  background: #eef2ff;
+  color: #3f5ac8;
+}
+
+.modal-btn--primary {
+  background: linear-gradient(135deg, #778eeb, #3f5ac8);
+  color: #fff;
+}
+
+.timeline-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: hidden;
+  padding: 120px 10px;
+  width: 100%;
+  gap: 8px;
+
+}
+
+.timeline::-webkit-scrollbar {
+  display: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;   
+  width: 100%;  
+  height: 18px;
+  border-radius: 30px;
+  background: #8b5cf6;
+  transform: translateY(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  flex: 0 0 13%; 
+  max-width: 13%;
+  min-width: 0;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.timeline-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+.timeline-circle::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: currentColor;
+  border-radius: 20px;
+  z-index: -1;
+}
+
+.timeline-item.top .timeline-circle {
+  bottom: 160px;
+}
+
+.timeline-item.top .timeline-circle::before {
+  bottom: -55px;
+}
+
+.timeline-item.bottom .timeline-circle {
+  top: 160px;
+}
+
+.timeline-item.bottom .timeline-circle::before {
+  top: -55px;
+}
+
+.timeline-image {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.timeline-card {
+  position: absolute;
+  text-align: center;
+}
+
+.timeline-item.top .timeline-card {
+  top: 120px;
+}
+
+.timeline-item.bottom .timeline-card {
+  bottom: 120px;
+}
+
+.timeline-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.date {
+  font-size: 13px;
+  color: #666;
+}
+
+.face-svg {
+  width: 70px;
+  height: 70px;
+}
+
+.face-svg--timeline {
+  width: 50px;
+  height: 50px;
+}
+
+@media (max-width: 768px) {
+  .main {
+    font-size: 32px;
+  }
+
+  .timeline-title {
+    font-size: 26px;
+  }
+
+  .timeline-item {
+    min-width: 140px;
+  }
+
+  .timeline-circle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .timeline-image {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    font-size: 34px;
+  }
+
+  .timeline-title {
+    font-size: 28px;
+  }
+
+  .mood-card {
+    padding: 24px 18px;
+  }
+
+  .timeline-card {
+    padding: 22px 18px;
+  }
+}
