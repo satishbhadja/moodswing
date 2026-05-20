@@ -2,7 +2,7 @@ import fetchAPI from "./fetchApi";
 
 export const getMoodList = async ({ ...rest } = {}) => {
   const response = await fetchAPI({
-    url: `/MoodEntry/SelectALl`,
+    url: `/MoodEntry/selectAll`,
     method: 'GET',
     ...rest,
   });
@@ -12,7 +12,7 @@ export const getMoodList = async ({ ...rest } = {}) => {
  
 export const addMood = async ({ data, ...rest } = {}) => {
     const response = await fetchAPI({
-      url: `/MoodEntry/Insert`,
+      url: `/MoodEntry/insert`,
       method: 'POST',
       data: data,
       ...rest,
